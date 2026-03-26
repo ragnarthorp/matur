@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morgunverðarskipulag & Næring</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Skipulag fyrir hóp</p>
+        <h1>Morgunverður</h1>
+        <p id="currentDate" class="muted" style="margin-bottom: 10px; font-weight: 600;"></p>
+        <p class="lead">
+          Skráðu vörur, verð og næringargildi. Kerfið reiknar sjálfkrafa þörfina og heildarnæringu á hvern mann.
+        </p>
+      </div>
+
+      <section class="panel guest-selector">
+        <label for="guests"><strong>Fjöldi gesta</strong></label>
+        <input id="guests" type="number" min="1" step="1" value="18" />
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <button onclick="loadExampleData()" class="secondary" style="background: var(--warning-bg); color: var(--warning-text); width: 100%; justify-content: center;">
+                Sjá dæmi (35 manns)
+            </button>
+        </div>
+      </section>
+    </header>
+
+    <section class="stats">
+      <article class="stat-card">
+        <p class="stat-label">Heildarkostnaður</p>
+        <p class="stat-value" id="totalCost">0 kr.</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Á hvern mann</p>
+        <p class="stat-value" id="costPerPerson">0 kr.</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Dugar fyrir</p>
+        <p class="stat-value" id="capacity">0 manns</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Takmarkandi vara</p>
+        <p class="stat-value" id="limitingItem">—</p>
+      </article>
+    </section>
+
+    <main class="layout">
+      <section class="panel main-content">
+        <div class="section-head">
+          <div>
+            <h2>Vörulisti</h2>
+            <p class="muted">Bættu við vörum og skráðu næringu í 100g.</p>
+          </div>
+          <div class="actions">
+            <button onclick="window.print()" class="secondary" type="button">Prenta skýrslu (PDF)</button>
+            <button id="addBtn" type="button">+ Bæta við vöru</button>
+          </div>
+        </div>
+
+        <div id="items">
+          </div>
+      </section>
+
+      <aside class="sidebar-layout">
+        <section class="panel nutrient-summary" style="margin-bottom: 20px;">
+          <h3>Næringarsamantekt</h3>
+          <div id="nutrientTotals">
+            <p class="muted">Engin gögn skráð.</p>
+          </div>
+        </section>
+
+        <section class="panel status-panel">
+          <h3>Staða á birgðum</h3>
+          <div id="statusList">
+            <p class="empty">Engar vörur á lista.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString('is-IS', options);
+  </script>
+</body>
+</html>
